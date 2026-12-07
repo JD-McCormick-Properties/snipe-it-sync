@@ -2,9 +2,17 @@ name: Photo Sync (Snipe-IT → OneDrive)
 
 on:
   schedule:
-    # Every 2 hours so asset image updates (check-in/out photos) land in
-    # OneDrive within ~2 hours of a tech uploading them.
-    - cron: "0 */2 * * *"
+    # Times are UTC. Checkouts happen on weekday mornings: every photographed
+    # checkout from 2026-10-23 to 11-16 fell between 07:45 and 13:05 Central.
+    # So run hourly through the working day (12-23 UTC is 6 AM-5 PM CST,
+    # 7 AM-6 PM CDT) and three times a day on weekends. A photo taken after
+    # hours lands with the first run next morning.
+    #
+    # Never on the hour: GitHub delays and drops scheduled runs at the top of
+    # the hour under load. "0 */2" (12 a day) ran 5.7 times a day in
+    # September and 1.9 a day in early December.
+    - cron: "17 12-23 * * 1-5"
+    - cron: "17 14,18,22 * * 0,6"
   workflow_dispatch:
     inputs:
       force:

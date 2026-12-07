@@ -1,7 +1,8 @@
 # AC Unit Checkout Notifier
 
-Emails when an asset in the **AC Units** category is checked out. Runs every
-90 minutes via `.github/workflows/ac_unit_notify.yml`.
+Emails when an asset in the **AC Units** category is checked out. Runs hourly
+through the weekday working day and three times a day on weekends, via
+`.github/workflows/ac_unit_notify.yml`.
 
 Units are retired once checked out, which can happen before the next run. The watch list
 therefore includes archived and deleted units as well as active ones —

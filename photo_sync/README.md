@@ -223,7 +223,7 @@ event is under 3 days old or the album has gained a photo in the last 3 days;
 after that it is checked once a day (`ALBUM_ACTIVE_WINDOW` and
 `SETTLED_ALBUM_RECHECK` in `sync.py`, tracked in the DB's `link_checks`
 table). A photo added to an old album therefore lands within a day rather
-than within two hours. Links in the asset image field or top-level notes, and
+than on the next run. Links in the asset image field or top-level notes, and
 any run with `--force`, are always checked.
 
 Every scraped Google CDN URL (`googleusercontent.com`, `ggpht.com`) is
@@ -341,7 +341,8 @@ has come back.
 
 ## Adding to GitHub Actions
 
-The workflow `/.github/workflows/photo_sync.yml` runs every 2 hours. In the
+The workflow `/.github/workflows/photo_sync.yml` runs hourly through the
+weekday working day and three times a day on weekends. In the
 repo's **Settings → Secrets and variables → Actions**, add these
 **Secrets**:
 

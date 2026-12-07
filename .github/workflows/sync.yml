@@ -2,7 +2,9 @@ name: Property Sync
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    # Just after midnight Central. Off the hour because GitHub delays and
+    # drops scheduled runs at the top of the hour under load.
+    - cron: "13 6 * * *"
   workflow_dispatch:
 
 # Never two at once. On 2026-10-22 two overlapping runs both tried to upload

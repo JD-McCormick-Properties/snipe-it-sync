@@ -341,8 +341,7 @@ has come back.
 
 ## Adding to GitHub Actions
 
-The workflow `/.github/workflows/photo_sync.yml` runs hourly through the
-weekday working day and three times a day on weekends. In the
+The workflow `/.github/workflows/photo_sync.yml` runs every 2 hours. In the
 repo's **Settings → Secrets and variables → Actions**, add these
 **Secrets**:
 

@@ -1,17 +1,19 @@
 name: AC Unit Checkout Notifier
 
-# Times are UTC. Hourly through the weekday working day (12-23 UTC is
-# 6 AM-5 PM CST, 7 AM-6 PM CDT) and three times a day on weekends. A unit
-# checked out after hours is emailed by the first run next morning.
+# Every 90 minutes around the clock, a few minutes off the hour and clear of
+# the photo sync at :17.
 #
-# Never on the hour: GitHub delays and drops scheduled runs at the top of the
-# hour under load. "0 0/3" plus "30 1/3" (16 a day) ran 9.9 times a day in
-# September and 3.9 a day in early December, and an earlier "*/30" fired only
-# about every 80 minutes. Minute 37 also keeps clear of the photo sync at :17.
+# GitHub runs this repo's schedules late and drops most of them: "0 0/3" plus
+# "30 1/3" (16 a day) ran 9.9 times a day in September and 3.9 in early
+# December, and an earlier "*/30" fired only about every 80 minutes.
+# Working-hours-only slots (2026-12-07 to 12-11) made it worse. About one run
+# a day landed, between 9 PM and midnight. Round-the-clock slots let some
+# late runs land in the day. The real fix is triggering workflow_dispatch
+# from an outside scheduler.
 on:
   schedule:
-    - cron: "37 12-23 * * 1-5"
-    - cron: "37 14,18,22 * * 0,6"
+    - cron: "37 0/3 * * *"
+    - cron: "7 2/3 * * *"
   workflow_dispatch:
 
 # Overlapping runs would both read the same seen-IDs state and each send a

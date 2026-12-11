@@ -8,8 +8,8 @@ Three independent jobs, each scheduled through GitHub Actions:
 | | What it does | Schedule |
 | --- | --- | --- |
 | [`property_sync/`](property_sync/) | Mirrors AppFolio properties and units into Snipe-IT as locations and sublocations | daily, 06:13 UTC |
-| [`photo_sync/`](photo_sync/) | Copies asset photos from Snipe-IT into OneDrive, filed by check-in / check-out | hourly on weekdays 6 AM–5 PM Central, 3× a day on weekends |
-| [`notifications/`](notifications/) | Emails when an AC unit is checked out | hourly on weekdays 6 AM–5 PM Central, 3× a day on weekends |
+| [`photo_sync/`](photo_sync/) | Copies asset photos from Snipe-IT into OneDrive, filed by check-in / check-out | every 2 hours |
+| [`notifications/`](notifications/) | Emails when an AC unit is checked out | every 90 minutes |
 
 Each is self-contained: its own dependencies, tests, and README. Nothing is
 shared between them except credentials (see below).
@@ -65,8 +65,8 @@ day rather than on the next run.
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
 | `sync.yml` | daily + manual | Property and unit sync |
-| `photo_sync.yml` | weekday hourly + weekends + manual | Photo sync |
-| `ac_unit_notify.yml` | weekday hourly + weekends + manual | AC unit checkout emails |
+| `photo_sync.yml` | 2-hourly + manual | Photo sync |
+| `ac_unit_notify.yml` | 90-minutely + manual | AC unit checkout emails |
 | `tests.yml` | push / PR | All three test suites, plus actionlint on the workflows |
 | `codeql.yml` | push / PR / weekly | CodeQL security scan |
 | `alert_on_failure.yml` | on a failed or timed-out run | Emails when a scheduled job doesn't succeed |
